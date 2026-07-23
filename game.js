@@ -8,6 +8,9 @@ const scoreEl = document.getElementById('score');
 const startBtn = document.getElementById('startBtn');
 
 let score = 0;
+// 读取已有金币
+document.getElementById('coins').textContent = localStorage.getItem('fishing_coins') || '0';
+
 let isPlaying = false;
 let fishes = [];
 let bullets = [];
@@ -78,7 +81,7 @@ function drawFish(fish) {
   ctx.arc(size * 0.39, -size * 0.08, size * 0.07, 0, Math.PI * 2);
   ctx.fill();
 
-  // 金色大鱼加个光感
+  // 金色大鱼光感
   if (type === 'big') {
     ctx.beginPath();
     ctx.strokeStyle = 'rgba(255,255,200,0.6)';
@@ -97,19 +100,19 @@ class Fish {
     this.y = 60 + Math.random() * (canvas.height - 160);
     this.finPhase = Math.random() * Math.PI * 2;
 
-    if (r > 0.88) {          // 金色大鱼
+    if (r > 0.88) {
       this.size = 38 + Math.random() * 18;
       this.speed = 0.9 + Math.random() * 1.1;
       this.value = 40;
       this.color = '#ffd60a';
       this.type = 'big';
-    } else if (r > 0.55) {   // 中鱼
+    } else if (r > 0.55) {
       this.size = 24 + Math.random() * 14;
       this.speed = 1.4 + Math.random() * 1.8;
       this.value = 12;
       this.color = '#4cc9f0';
       this.type = 'mid';
-    } else {                 // 小鱼
+    } else {
       this.size = 14 + Math.random() * 10;
       this.speed = 1.8 + Math.random() * 2.4;
       this.value = 3;
@@ -237,6 +240,13 @@ function gameLoop() {
       if (Math.hypot(b.x - f.x, b.y - f.y) < f.size * 0.55) {
         score += f.value;
         updateHeader();
+
+        // 立刻加金币
+        let currentCoins = parseInt(localStorage.getItem('fishing_coins') || '0');
+        currentCoins += f.value;
+        localStorage.setItem('fishing_coins', currentCoins);
+        document.getElementById('coins').textContent = currentCoins;
+
         createParticles(f.x, f.y, f.color);
         createFloatingText(f.x, f.y - 10, '+' + f.value);
         fishes.splice(j, 1);
@@ -283,13 +293,11 @@ function gameLoop() {
   ctx.translate(canvas.width / 2, canvas.height - 42);
   ctx.rotate(cannonAngle + Math.PI / 2);
 
-  // 底座
   ctx.fillStyle = '#343a40';
   ctx.beginPath();
   ctx.arc(0, 8, 28, 0, Math.PI * 2);
   ctx.fill();
 
-  // 炮管
   ctx.fillStyle = '#ced4da';
   ctx.fillRect(-9, -60, 18, 62);
   ctx.fillStyle = '#adb5bd';
