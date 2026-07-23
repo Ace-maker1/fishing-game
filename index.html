@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>打鱼游戏</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="header">
+    <div>金币：<span id="coins">0</span></div>
+    <div>本局分数：<span id="score">0</span></div>
+  </div>
+  <canvas id="gameCanvas"></canvas>
+  <div id="controls">
+    <button id="startBtn">开始游戏</button>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
